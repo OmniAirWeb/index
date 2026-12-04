@@ -1,4 +1,4 @@
-const GOOGLE_DRIVE_URL = "https://drive.google.com/file/d/REPLACE_FILE_ID/view";
+const GOOGLE_DRIVE_URL = "https://drive.google.com/file/d/1Q-cHpZbbk7Fs9Mcu_OjLVQLHGr092otQ/view?usp=sharing";
 
 const DEFAULT_ACCENT = "#E11D48";
 const ACCENT_KEY = "omniair-accent";
