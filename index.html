@@ -60,343 +60,19 @@
     </div>
 
     <div class="hero-demo" data-enter style="--i:2">
-      <div class="app-frame" data-app role="region" aria-label="Интерактивная демонстрация OmniAir">
-        <div class="app-bar">
-          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <div class="app-id">
-            <span class="app-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="app-logo">OmniAir</span>
-            <span class="app-status" data-status aria-live="polite">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span data-status-text>ЛОКАЛЬНО</span>
-            </span>
-          </div>
-          <div class="app-bar-right">
-            <div class="app-clock mono" role="timer" aria-label="Время сессии">
-              <span class="clock-seg" data-clock-h>00</span>
-              <span class="clock-sep" aria-hidden="true">:</span>
-              <span class="clock-seg" data-clock-m>00</span>
-              <span class="clock-sep" aria-hidden="true">:</span>
-              <span class="clock-seg" data-clock-s>00</span>
-            </div>
-            <span class="win-controls" aria-hidden="true">
-              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2"/></svg>
-              <svg viewBox="0 0 12 12" width="10" height="10"><rect x="2.2" y="2.2" width="7.6" height="7.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-              <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.2"/></svg>
-            </span>
-          </div>
-        </div>
-
-        <div class="app-player">
-          <div class="player-now" aria-live="polite">
-            <span class="app-label">Сейчас играет</span>
-            <span class="now-track" data-track>Night Drive</span>
-            <span class="now-sub" data-track-sub>Плейлист · MP3 · 128 kbps</span>
-          </div>
-
-          <div class="player-center">
-            <div class="seek-row">
-              <span class="mono time" data-time-current>00:00</span>
-              <input class="seek" type="range" min="0" max="222" value="0" step="1" data-seek aria-label="Перемотка трека">
-              <span class="mono time" data-time-total>03:42</span>
-            </div>
-            <div class="player-controls">
-              <div class="transport" role="group" aria-label="Управление воспроизведением">
-                <button class="tr" type="button" data-prev aria-label="Предыдущий трек">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6l-9 6 9 6z" fill="currentColor"/></svg>
-                </button>
-                <button class="tr tr-play" type="button" data-play aria-pressed="false" aria-label="Включить воспроизведение">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <path class="ico-play" d="M8 5l11 7-11 7z" fill="currentColor"/>
-                    <g class="ico-pause" fill="currentColor"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="13" y="5" width="4" height="14" rx="1"/></g>
-                  </svg>
-                </button>
-                <button class="tr" type="button" data-stop aria-label="Остановить и сбросить таймер">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
-                </button>
-                <button class="tr" type="button" data-next aria-label="Следующий трек">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M17 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 6l9 6-9 6z" fill="currentColor"/></svg>
-                </button>
-              </div>
-              <div class="mix-sliders">
-                <div class="mini-slider">
-                  <label for="air-level">Эфир</label>
-                  <input class="range range-sm" id="air-level" type="range" min="0" max="100" step="1" value="100" data-range="air">
-                  <output class="mono" for="air-level" data-air-level>100%</output>
-                </div>
-                <div class="mini-slider">
-                  <label for="mon-level">Монитор</label>
-                  <input class="range range-sm" id="mon-level" type="range" min="0" max="100" step="1" value="100" data-range="monitor">
-                  <output class="mono" for="mon-level" data-mon-level>100%</output>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="leds" aria-hidden="true">
-            <div class="led-row" data-meter="l"><span class="led-label mono">L</span><div class="led-cells"></div></div>
-            <div class="led-row" data-meter="r"><span class="led-label mono">R</span><div class="led-cells"></div></div>
-            <div class="led-row" data-meter="mic"><span class="led-label mono">MIC</span><div class="led-cells"></div></div>
-          </div>
-        </div>
-
-        <div class="app-workspace">
-          <section class="work-panel playlist-panel" aria-labelledby="pl-title">
-            <div class="panel-head">
-              <span class="panel-head-title" id="pl-title">Плейлист <span class="panel-meta mono" data-playlist-count>(8)</span></span>
-              <div class="pl-tools">
-                <button class="tool" type="button" data-add-files>+ Файлы</button>
-                <button class="tool" type="button" data-add-folder>+ Папка</button>
-                <button class="tool" type="button" data-yt aria-expanded="false">YouTube</button>
-                <button class="tool" type="button" data-clear>Очистить</button>
-                <input class="pl-search" type="search" placeholder="Поиск трека..." aria-label="Поиск по плейлисту" data-search>
-              </div>
-            </div>
-
-            <input type="file" accept="audio/*" multiple hidden data-file-input>
-            <input type="file" multiple hidden data-folder-input webkitdirectory>
-
-            <div class="import-row" data-yt-row hidden>
-              <label class="sr-only" for="yt-link">Ссылка YouTube</label>
-              <input id="yt-link" class="mini-input" type="url" placeholder="Ссылка YouTube" autocomplete="off" data-yt-input>
-              <button class="tool" type="button" data-yt-add>Добавить</button>
-              <span class="import-note">Импорт выполняет yt-dlp</span>
-            </div>
-
-            <div class="source-row">
-              <span class="source-label">Источник</span>
-              <div class="source-switch" role="group" aria-label="Источник звука">
-                <button class="source-btn is-active" type="button" data-source="Плейлист" aria-pressed="true">Плейлист</button>
-                <button class="source-btn" type="button" data-source="Яндекс Музыка" aria-pressed="false">Яндекс Музыка</button>
-                <button class="source-btn" type="button" data-source="Spotify" aria-pressed="false">Spotify</button>
-                <button class="source-btn" type="button" data-source="Браузер" aria-pressed="false">Браузер</button>
-              </div>
-            </div>
-
-            <form class="vk" data-vk>
-              <label class="sr-only" for="vk-link">Ссылка ВКонтакте</label>
-              <input id="vk-link" class="mini-input" type="url" name="vk" placeholder="VK ссылка" autocomplete="off">
-              <button class="tool" type="submit">Добавить</button>
-            </form>
-
-            <div class="pl-flags">
-              <button class="switch" type="button" role="switch" aria-checked="true" data-flag="auto"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>Авто</button>
-              <button class="switch" type="button" role="switch" aria-checked="false" data-flag="shuffle"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>Случайно</button>
-              <button class="switch" type="button" role="switch" aria-checked="true" data-flag="repeat"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>Повтор</button>
-              <div class="crossfade">
-                <label for="crossfade">Кроссфейд</label>
-                <input class="range range-sm" id="crossfade" type="range" min="0" max="10" step="1" value="3" data-crossfade>
-                <output class="mono" for="crossfade" data-crossfade-out>3 с</output>
-              </div>
-            </div>
-
-            <div class="playlist-body">
-              <ul class="tracks" data-tracks>
-                <li><button class="track is-active" type="button" data-track-item data-name="Night Drive" data-dur="3:42" aria-pressed="true"><span class="track-num mono">01</span><span class="track-name">Night Drive</span><span class="track-dur mono">3:42</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Neon Rain" data-dur="4:05" aria-pressed="false"><span class="track-num mono">02</span><span class="track-name">Neon Rain</span><span class="track-dur mono">4:05</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Полночный эфир" data-dur="3:18" aria-pressed="false"><span class="track-num mono">03</span><span class="track-name">Полночный эфир</span><span class="track-dur mono">3:18</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Slow Motion" data-dur="5:12" aria-pressed="false"><span class="track-num mono">04</span><span class="track-name">Slow Motion</span><span class="track-dur mono">5:12</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Северный ветер" data-dur="4:27" aria-pressed="false"><span class="track-num mono">05</span><span class="track-name">Северный ветер</span><span class="track-dur mono">4:27</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Городские огни" data-dur="3:54" aria-pressed="false"><span class="track-num mono">06</span><span class="track-name">Городские огни</span><span class="track-dur mono">3:54</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Late Night" data-dur="2:58" aria-pressed="false"><span class="track-num mono">07</span><span class="track-name">Late Night</span><span class="track-dur mono">2:58</span></button></li>
-                <li><button class="track" type="button" data-track-item data-name="Тихий час" data-dur="4:16" aria-pressed="false"><span class="track-num mono">08</span><span class="track-name">Тихий час</span><span class="track-dur mono">4:16</span></button></li>
-              </ul>
-              <div class="pl-empty" data-empty-playlist hidden>
-                <p>Плейлист пуст. Перетащите аудиофайлы из Проводника или нажмите «+ Файлы».</p>
-                <button class="tool tool-accent" type="button" data-empty-add>+ Добавить треки</button>
-              </div>
-              <div class="pl-empty" data-empty-search hidden>
-                <p>Ничего не найдено. Измените запрос или очистите поиск.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="work-panel console-panel" aria-label="Панель управления студией">
-            <div class="tabs" role="tablist" aria-label="Разделы студии">
-              <button class="tab is-active" type="button" role="tab" id="tab-studio" aria-selected="true" aria-controls="panel-studio" data-tab="studio">Студия</button>
-              <button class="tab" type="button" role="tab" id="tab-eq" aria-selected="false" aria-controls="panel-eq" data-tab="eq" tabindex="-1">EQ</button>
-              <button class="tab" type="button" role="tab" id="tab-air" aria-selected="false" aria-controls="panel-air" data-tab="air" tabindex="-1">Эфир</button>
-              <button class="tab" type="button" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan" data-tab="plan" tabindex="-1">План</button>
-              <button class="tab" type="button" role="tab" id="tab-logs" aria-selected="false" aria-controls="panel-logs" data-tab="logs" tabindex="-1">Логи</button>
-              <button class="tab" type="button" role="tab" id="tab-options" aria-selected="false" aria-controls="panel-options" data-tab="options" tabindex="-1">Опции</button>
-            </div>
-
-            <div class="tab-panels">
-              <div class="tab-panel" role="tabpanel" id="panel-studio" aria-labelledby="tab-studio" data-panel="studio">
-                <div class="panel-title-row">
-                  <span class="panel-title">Микрофон поверх музыки</span>
-                  <span class="kbd mono">F9</span>
-                </div>
-                <button class="mic-btn" type="button" data-mic aria-pressed="false">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="currentColor"/>
-                    <path d="M6 11a6 6 0 0 0 12 0M12 17v3M9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                  </svg>
-                  <span data-mic-label>Включить микрофон</span>
-                </button>
-                <div class="slider-row">
-                  <div class="slider-head"><label for="gain">Усиление</label><output class="mono" for="gain" data-gain>100%</output></div>
-                  <input class="range" id="gain" type="range" min="0" max="150" step="5" value="100" data-range="gain">
-                </div>
-                <div class="slider-row">
-                  <div class="slider-head"><label for="duck">Приглушение музыки</label><output class="mono" for="duck" data-duck>25%</output></div>
-                  <input class="range" id="duck" type="range" min="0" max="100" step="5" value="25" data-range="duck">
-                </div>
-                <label class="check-row"><input type="checkbox" data-monitor> <span>Слышать себя в наушниках (монитор)</span></label>
-
-                <div class="carts">
-                  <div class="carts-head">
-                    <span class="panel-title">Джинглы (карт-машина)</span>
-                    <button class="tool" type="button" data-stop-all>Стоп все</button>
-                  </div>
-                  <div class="pad-list" role="group" aria-label="Джинглы">
-                    <button class="pad" type="button" data-pad="1" aria-pressed="false"><span class="pad-num mono">F1</span><span class="pad-name">Джингл 1</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="2" aria-pressed="false"><span class="pad-num mono">F2</span><span class="pad-name">Джингл 2</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="3" aria-pressed="false"><span class="pad-num mono">F3</span><span class="pad-name">Джингл 3</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="4" aria-pressed="false"><span class="pad-num mono">F4</span><span class="pad-name">Джингл 4</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="5" aria-pressed="false"><span class="pad-num mono">F5</span><span class="pad-name">Джингл 5</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="6" aria-pressed="false"><span class="pad-num mono">F6</span><span class="pad-name">Джингл 6</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="7" aria-pressed="false"><span class="pad-num mono">F7</span><span class="pad-name">Джингл 7</span><span class="pad-dot" aria-hidden="true"></span></button>
-                    <button class="pad" type="button" data-pad="8" aria-pressed="false"><span class="pad-num mono">F8</span><span class="pad-name">Джингл 8</span><span class="pad-dot" aria-hidden="true"></span></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="panel-eq" aria-labelledby="tab-eq" data-panel="eq" hidden>
-                <div class="panel-title-row">
-                  <span class="panel-title">5-полосный эквалайзер</span>
-                  <button class="tool" type="button" data-eq-reset>Сбросить</button>
-                </div>
-                <div class="chip-row" role="group" aria-label="Пресеты эквалайзера">
-                  <button class="chip is-active" type="button" data-eq-preset="flat" aria-pressed="true">Плоский</button>
-                  <button class="chip" type="button" data-eq-preset="voice" aria-pressed="false">Голос</button>
-                  <button class="chip" type="button" data-eq-preset="warm" aria-pressed="false">Тёплый бас</button>
-                  <button class="chip" type="button" data-eq-preset="bright" aria-pressed="false">Яркий</button>
-                </div>
-                <div class="eq-list">
-                  <div class="eq-row"><label for="eq-60">Саб-бас (60 Гц)</label><input class="range range-sm" id="eq-60" type="range" min="-12" max="12" step="1" value="0" data-eq="60"><output class="mono" for="eq-60" data-eq-out="60">0 дБ</output></div>
-                  <div class="eq-row"><label for="eq-230">Бас (230 Гц)</label><input class="range range-sm" id="eq-230" type="range" min="-12" max="12" step="1" value="0" data-eq="230"><output class="mono" for="eq-230" data-eq-out="230">0 дБ</output></div>
-                  <div class="eq-row"><label for="eq-910">Ниж. сред. (910 Гц)</label><input class="range range-sm" id="eq-910" type="range" min="-12" max="12" step="1" value="0" data-eq="910"><output class="mono" for="eq-910" data-eq-out="910">0 дБ</output></div>
-                  <div class="eq-row"><label for="eq-3600">Верх. сред. (3.6 кГц)</label><input class="range range-sm" id="eq-3600" type="range" min="-12" max="12" step="1" value="0" data-eq="3600"><output class="mono" for="eq-3600" data-eq-out="3600">0 дБ</output></div>
-                  <div class="eq-row"><label for="eq-12000">Верх (12 кГц)</label><input class="range range-sm" id="eq-12000" type="range" min="-12" max="12" step="1" value="0" data-eq="12000"><output class="mono" for="eq-12000" data-eq-out="12000">0 дБ</output></div>
-                </div>
-                <p class="panel-note">Подъём и срез каждой полосы до 12 дБ.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="panel-air" aria-labelledby="tab-air" data-panel="air" hidden>
-                <div class="panel-title-row">
-                  <span class="panel-title">Подключение к серверу</span>
-                  <span class="air-pill" data-air-pill>Канал свободен</span>
-                </div>
-                <form class="air-form" data-air-form novalidate>
-                  <label class="field">
-                    <span class="field-label">Сервер (хост:порт/mount)</span>
-                    <input class="field-input" type="text" placeholder="stream.example.com:8000/live" autocomplete="off" data-air-server>
-                  </label>
-                  <div class="check-grid">
-                    <label class="check-row"><input type="checkbox" data-air-tls checked> <span>TLS/SSL</span></label>
-                    <label class="check-row"><input type="checkbox" data-air-public> <span>Публичный сервер</span></label>
-                  </div>
-                  <label class="field">
-                    <span class="field-label">Пароль вещания</span>
-                    <span class="input-with-btn">
-                      <input class="field-input" type="password" autocomplete="off" data-air-pass>
-                      <button class="tool" type="button" data-air-show>Показать</button>
-                    </span>
-                  </label>
-                  <div class="field-row">
-                    <label class="field"><span class="field-label">Название</span><input class="field-input" type="text" value="OmniAir Station" data-air-name></label>
-                    <label class="field"><span class="field-label">Переподключение, с</span><input class="field-input mono" type="number" min="1" max="60" value="5" data-air-retry></label>
-                  </div>
-                  <div class="field-row field-row-4">
-                    <label class="field"><span class="field-label">Частота</span><select class="field-input" data-air-rate><option>44100</option><option>48000</option></select></label>
-                    <label class="field"><span class="field-label">Формат</span><select class="field-input" data-air-format><option>MP3</option><option>AAC</option><option>OGG</option><option>OPUS</option><option>FLAC</option></select></label>
-                    <label class="field"><span class="field-label">Битрейт</span><select class="field-input" data-air-bitrate><option>128</option><option>192</option><option>256</option><option>320</option></select></label>
-                    <label class="field"><span class="field-label">Каналы</span><select class="field-input" data-air-channels><option>stereo</option><option>mono</option></select></label>
-                  </div>
-                  <p class="form-error" role="alert" data-air-error hidden>Укажите адрес сервера вещания.</p>
-                  <button class="btn btn-primary btn-block" type="submit" data-air-submit>Начать трансляцию</button>
-                </form>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" data-panel="plan" hidden>
-                <div class="panel-title-row"><span class="panel-title">Планировщик событий</span></div>
-                <form class="plan-form" data-plan-form>
-                  <div class="field-row">
-                    <label class="field"><span class="field-label">Время</span><input class="field-input mono" type="time" value="12:00" data-plan-time></label>
-                    <label class="field"><span class="field-label">Событие</span><input class="field-input" type="text" value="Отбивка часа" data-plan-name></label>
-                  </div>
-                  <label class="field"><span class="field-label">Путь к файлу</span><input class="field-input" type="text" placeholder="C:\Jingles\hour.mp3" data-plan-file></label>
-                  <label class="check-row"><input type="checkbox" data-plan-jingle checked> <span>Запустить как джингл поверх трека</span></label>
-                  <button class="btn btn-primary btn-block" type="submit">Добавить событие</button>
-                </form>
-                <ul class="plan-list" data-plan-list></ul>
-                <p class="panel-note" data-plan-empty>Событий пока нет.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" data-panel="logs" hidden>
-                <div class="log-tools">
-                  <div class="chip-row" role="group" aria-label="Фильтр логов">
-                    <button class="chip is-active" type="button" data-log-filter="all" aria-pressed="true">Все</button>
-                    <button class="chip" type="button" data-log-filter="info" aria-pressed="false">Инфо</button>
-                    <button class="chip" type="button" data-log-filter="warn" aria-pressed="false">Внимание</button>
-                    <button class="chip" type="button" data-log-filter="error" aria-pressed="false">Ошибки</button>
-                  </div>
-                  <div class="log-actions">
-                    <button class="tool" type="button" data-log-export>Экспорт</button>
-                    <button class="tool" type="button" data-log-clear>Очистить</button>
-                  </div>
-                </div>
-                <label class="sr-only" for="log-search">Поиск по логам</label>
-                <input id="log-search" class="field-input" type="search" placeholder="Поиск по логам..." data-log-search>
-                <ul class="log-list" data-log-list></ul>
-                <p class="panel-note" data-log-empty hidden>Записей нет.</p>
-              </div>
-
-              <div class="tab-panel" role="tabpanel" id="panel-options" aria-labelledby="tab-options" data-panel="options" hidden>
-                <div class="options-block">
-                  <span class="panel-title">Акцентный цвет</span>
-                  <p class="panel-note">Меняет кнопки, индикаторы и активные элементы сайта и студии.</p>
-                  <div class="accent-picker accent-picker-wide" data-accent-picker>
-                    <input class="accent-input" type="color" value="#E11D48" data-accent-input aria-label="Акцентный цвет студии">
-                    <span class="accent-value mono" data-accent-value>#E11D48</span>
-                    <div class="accent-presets" role="group" aria-label="Быстрые цвета студии">
-                      <button class="accent-preset" type="button" data-accent-preset="#E11D48" aria-label="Красный акцент" aria-pressed="true"><span style="--swatch:#E11D48"></span></button>
-                      <button class="accent-preset" type="button" data-accent-preset="#F59E0B" aria-label="Янтарный акцент" aria-pressed="false"><span style="--swatch:#F59E0B"></span></button>
-                      <button class="accent-preset" type="button" data-accent-preset="#22C55E" aria-label="Зелёный акцент" aria-pressed="false"><span style="--swatch:#22C55E"></span></button>
-                      <button class="accent-preset" type="button" data-accent-preset="#3B82F6" aria-label="Синий акцент" aria-pressed="false"><span style="--swatch:#3B82F6"></span></button>
-                    </div>
-                    <button class="tool" type="button" data-accent-reset>Сбросить</button>
-                  </div>
-                </div>
-
-                <div class="options-block">
-                  <span class="panel-title">Аудио</span>
-                  <label class="field"><span class="field-label">Микрофон</span><select class="field-input"><option>По умолчанию</option><option>Системный вход</option><option>Микрофон</option></select></label>
-                  <label class="field"><span class="field-label">Вывод звука</span><select class="field-input"><option>По умолчанию</option><option>Системный выход</option><option>Наушники</option></select></label>
-                  <label class="check-row"><input type="checkbox" checked> <span>Мастер-лимитер (защита от перегрузки)</span></label>
-                  <div class="slider-row">
-                    <div class="slider-head"><label for="duck-speed">Скорость приглушения</label><output class="mono" for="duck-speed" data-duck-speed>15 мс</output></div>
-                    <input class="range" id="duck-speed" type="range" min="5" max="80" step="5" value="15" data-range="duck-speed">
-                  </div>
-                  <div class="slider-row">
-                    <div class="slider-head"><label for="duck-release">Скорость восстановления</label><output class="mono" for="duck-release" data-duck-release>140 мс</output></div>
-                    <input class="range" id="duck-release" type="range" min="40" max="400" step="10" value="140" data-range="duck-release">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </section>
-        </div>
-
-        <div class="app-foot">
-          <span>Аудиодвижок готов к работе</span>
-          <span class="app-foot-hint">F1-F8 джинглы · F9 микрофон</span>
-          <span>Icecast / Shoutcast</span>
-        </div>
-      </div>
-      <p class="demo-note">Демо интерфейса: кнопки работают, звук не воспроизводится, импорт ссылок и подключение к серверу имитируются. <span class="mono">Esc</span> останавливает.</p>
+      <figure class="shot-figure">
+        <button class="shot-button" type="button" data-shot-open aria-haspopup="dialog" aria-controls="shot-modal" aria-label="Открыть скриншот программы OmniAir">
+          <img class="shot-image" src="./omniair.png" alt="Окно программы OmniAir: плейлист, микрофон, джинглы и настройки вещания" width="1600" height="1000" decoding="async">
+          <span class="shot-hint" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="15" height="15"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Открыть скриншот</span>
+          </span>
+        </button>
+        <figcaption class="shot-caption">
+          <span>Так выглядит OmniAir в работе.</span>
+          <span class="mono">Скриншот интерфейса</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -491,6 +167,26 @@
     <p class="footer-copy">© 2026 OmniAir</p>
   </div>
 </footer>
+
+<div class="modal" id="shot-modal" data-shot-modal hidden>
+  <div class="modal-scrim" data-shot-close aria-hidden="true"></div>
+  <button class="modal-close" type="button" data-shot-close aria-label="Закрыть окно">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="shot-modal-title" aria-describedby="shot-modal-text" tabindex="-1">
+    <div class="modal-shot">
+      <img src="./omniair.png" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+    </div>
+    <div class="modal-body">
+      <h2 id="shot-modal-title">Скриншот программы OmniAir</h2>
+      <p id="shot-modal-text">Сайт показывает только изображение интерфейса. Чтобы запускать эфир, подключать микрофон и джинглы, скачайте программу для Windows: архив нужно распаковать и запустить.</p>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/REPLACE_FILE_ID/view" data-download>Скачать OmniAir для Windows</a>
+        <button class="btn btn-outline" type="button" data-shot-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="./script.js"></script>
 </body>
